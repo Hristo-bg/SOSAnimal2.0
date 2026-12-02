@@ -1,0 +1,21 @@
+[build]
+  command = "pnpm install --filter @sos/web... --frozen-lockfile && pnpm --filter @sos/web build"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The web build never needs the Electron binary; its postinstall download is a common install failure.
+  ELECTRON_SKIP_BINARY_DOWNLOAD = "1"
+  # Set VITE_API_URL in the Netlify UI (the CSP is built from it).
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
