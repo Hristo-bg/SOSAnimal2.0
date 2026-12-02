@@ -1,0 +1,40 @@
+{
+  "name": "sos-animal",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup:env": "node scripts/setup-env.mjs",
+    "dev:setup": "node scripts/setup-env.mjs && pnpm seed:admin",
+    "seed:admin": "node scripts/setup-env.mjs && pnpm --filter @sos/api seed:admin",
+    "web:dev": "pnpm --filter @sos/web dev",
+    "mobile:emulator": "node scripts/start-mobile-emulator.mjs",
+    "mobile:sim": "node scripts/start-mobile-emulator.mjs --sim",
+    "dev": "turbo run dev --filter=@sos/api --filter=@sos/web",
+    "dev:desktop": "pnpm --filter @sos/desktop dev",
+    "dev:mobile": "pnpm --filter @sos/mobile start",
+    "dev:scanner": "node --env-file=.env scripts/scanner.mjs",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint .",
+    "test": "turbo run test",
+    "test:scanner": "node scripts/scanner.mjs test",
+    "audit:ui": "node scripts/ui-audit.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "test:backup": "bash scripts/test-backup-restore.sh",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm audit:ui"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.19.4",
+    "eslint": "^9.39.5",
+    "tsx": "^4.23.15",
+    "turbo": "^2.11.13",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

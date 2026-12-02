@@ -1,0 +1,23 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import 'tailwindcss';
+@import '../../../packages/shared/theme.css';
+@source '../../../packages/shared/src/web-ui.tsx';
+
+.region {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  padding: 0;
+  border: 2px solid #1b6b42;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.region-covered {
+  background: #1b6b42;
+  border-color: #ffffff;
+  outline: 1px solid #1b6b42;
+}

@@ -1,0 +1,63 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: sos
+          POSTGRES_PASSWORD: sos
+          POSTGRES_DB: sos
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U sos" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      # Security, RLS and 10-way claim concurrency tests against real PostgreSQL.
+      - run: pnpm test
+        env:
+          TEST_DATABASE_URL: postgres://sos:sos@localhost:5432/sos
+      - run: pnpm build
+      - run: pnpm audit:ui
+      - name: Backup and restore
+        run: |
+          sudo apt-get install -y postgresql-client-16 >/dev/null || true
+          psql "postgres://sos:sos@localhost:5432/sos" -c 'create database sos_restore'
+          bash scripts/test-backup-restore.sh
+        env:
+          DATABASE_URL: postgres://sos:sos@localhost:5432/sos
+          RESTORE_DATABASE_URL: postgres://sos:sos@localhost:5432/sos_restore
+
+  scanner-and-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:scanner
+      - run: pnpm e2e
+      - run: node scripts/start-mobile-emulator.mjs --dry-run

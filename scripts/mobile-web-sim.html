@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOS Animal — phone simulator</title>
+    <style>
+      body { margin: 0; background: #e6efe8; color: #122118; font: 400 15px/1.5 'IBM Plex Sans', system-ui, sans-serif; display: flex; gap: 32px; padding: 16px; justify-content: flex-start; }
+      aside { width: 280px; flex: none; }
+      h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; color: #1b6b42; margin: 0 0 8px; }
+      p { color: #4b6355; margin: 0 0 16px; }
+      label { display: block; font-weight: 500; margin-bottom: 4px; }
+      select, button { width: 100%; min-height: 40px; border-radius: 8px; border: 1px solid rgba(18, 33, 24, 0.1); background: #fff; color: #122118; font: inherit; padding: 8px 12px; margin-bottom: 12px; cursor: pointer; }
+      code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; }
+      .stage { flex: none; }
+      .phone { width: 436px; height: 939px; background: #0e1712; border-radius: 48px; padding: 12px; box-sizing: border-box; transform-origin: top left; }
+      iframe { width: 412px; height: 915px; border: 0; border-radius: 36px; background: #f3f7f4; display: block; }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <h1>Phone simulator</h1>
+      <p>The Android app running as web in a 412 × 915 frame. The camera and GPS are simulated. It is a preview, not Android: check releases on a real device.</p>
+      <label for="gps">Simulated GPS position</label>
+      <select id="gps">
+        <option value="42.6977,23.3219">Sofia</option>
+        <option value="42.1354,24.7453">Plovdiv</option>
+        <option value="43.2141,27.9147">Varna</option>
+      </select>
+      <p><code id="coords"></code></p>
+      <p>The position applies the next time the app asks for it (step 2, or “My location”).</p>
+      <button id="reload">Reload app</button>
+      <p>“Photograph the animal” produces a drawn test image. “Choose from gallery” opens a file from this PC.</p>
+    </aside>
+    <div class="stage">
+      <div class="phone">
+        <iframe id="app" src="http://localhost:8081" title="SOS Animal app" allow="clipboard-write"></iframe>
+      </div>
+    </div>
+    <script>
+      const frame = document.getElementById('app');
+      const gps = document.getElementById('gps');
+      const send = () => {
+        const [lat, lng] = gps.value.split(',').map(Number);
+        document.getElementById('coords').textContent = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
+        frame.contentWindow.postMessage({ type: 'sos-sim-gps', lat, lng }, 'http://localhost:8081');
+      };
+      gps.addEventListener('change', send);
+      frame.addEventListener('load', send);
+      addEventListener('message', (e) => e.origin === 'http://localhost:8081' && e.data?.type === 'sos-sim-ready' && send());
+      document.getElementById('reload').addEventListener('click', () => (frame.src = frame.src));
+      // Fit the phone into the window height.
+      const fit = () => {
+        const scale = Math.min(1, (innerHeight - 32) / 939);
+        const phone = document.querySelector('.phone');
+        phone.style.transform = `scale(${scale})`;
+        Object.assign(document.querySelector('.stage').style, { width: `${436 * scale}px`, height: `${939 * scale}px` });
+      };
+      addEventListener('resize', fit);
+      fit();
+      send();
+    </script>
+  </body>
+</html>

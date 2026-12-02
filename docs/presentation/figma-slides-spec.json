@@ -1,0 +1,156 @@
+{
+  "title": "SOS Animal Bulgaria — Architecture, Purpose & Rescue Workflow",
+  "size": { "width": 1920, "height": 1080 },
+  "theme": {
+    "background": "#F3F7F4",
+    "surface": "#FFFFFF",
+    "panel": "#E6EFE8",
+    "ink": "#122118",
+    "muted": "#4B6355",
+    "primary": "#1B6B42",
+    "accent": "#228B54",
+    "headingFont": "IBM Plex Sans Medium",
+    "bodyFont": "IBM Plex Sans",
+    "monoFont": "JetBrains Mono"
+  },
+  "slides": [
+    {
+      "title": "An injured animal, and no clear place to report it",
+      "lead": "In Bulgaria a person who finds a hurt animal has to work out alone whom to call.",
+      "bullets": [
+        "Responsibility is split between 112, municipalities, the Food Safety Agency, NGOs and private vets",
+        "Calls carry no photo and often only a vague location",
+        "Two organisations can drive to the same animal while another gets nobody",
+        "The reporter rarely learns what happened"
+      ],
+      "footer": "SOS Animal · Bulgaria · 1/12"
+    },
+    {
+      "title": "Purpose and mission",
+      "lead": "Report injured or endangered animals in Bulgaria. Connect signals to local rescue teams.",
+      "bullets": [
+        "One report: photo, condition, GPS point",
+        "Only verified organisations can claim a case",
+        "Exactly one organisation owns each claimed case",
+        "Bulgarian and English throughout, all 28 oblasts"
+      ],
+      "footer": "It does not replace 112 and does not promise a response · 2/12"
+    },
+    {
+      "title": "Citizen flow on Android",
+      "lead": "Photograph, check, locate, send, follow.",
+      "bullets": [
+        "Email verification and accepted rules before the first report",
+        "Three steps: photo and safety advice, location and condition, check and send",
+        "Condition: wounded, dead or distressed. Location from GPS, oblast suggested",
+        "Offline: the signal waits on the phone and is sent once, with the same idempotency key",
+        "Status follows live: claimed, en route, resolved"
+      ],
+      "footer": "Expo / React Native · 3/12"
+    },
+    {
+      "title": "AI triage and safety guidance",
+      "lead": "A first estimate to help the bystander and the rescuer. Not a diagnosis.",
+      "bullets": [
+        "Image validated by magic bytes, at most 5 MB; EXIF and GPS removed; re-encoded to at most 1024 px",
+        "Strict JSON: species, condition, urgency 1 to 5, observed signs, first aid in two languages, confidence",
+        "Anthropic, Gemini or OpenAI adapters; a deterministic mock for development",
+        "Rabies or dangerous wildlife: keep away, call 112"
+      ],
+      "footer": "Python · FastAPI · Pillow · 4/12"
+    },
+    {
+      "title": "Rescue dispatch on the desktop",
+      "lead": "A live queue and map. Claiming is atomic.",
+      "bullets": [
+        "New signals arrive over an authenticated WebSocket",
+        "PENDING → CLAIMED → EN_ROUTE → RESOLVED, with a release path back to the queue",
+        "Ten simultaneous claims: one succeeds, nine are told it is taken",
+        "The reporter's phone number is shown only to the organisation that claimed the case",
+        "Rescue log on every case"
+      ],
+      "footer": "UPDATE … WHERE status = 'PENDING' RETURNING · 5/12"
+    },
+    {
+      "title": "Verification and the policy gate",
+      "lead": "Trust is checked by a person and recorded.",
+      "bullets": [
+        "Organisations register with EIK/BULSTAT; check digits validated automatically",
+        "A super admin confirms the entry in the public register before approval",
+        "Suspension returns open cases to the queue",
+        "A new rules version blocks every account until accepted; acceptance is audited",
+        "False reports can be rejected with a recorded reason"
+      ],
+      "footer": "Terms · Privacy (GDPR) · Reporting rules v1.0 · 6/12"
+    },
+    {
+      "title": "Neon Postgres and Render",
+      "lead": "The database enforces who sees what, not only the application.",
+      "bullets": [
+        "Android and desktop → Fastify REST and WebSocket on Render → Neon",
+        "AI scanner as a separate service behind a shared secret",
+        "Row level security enabled and forced on every table",
+        "Every query runs as a role that cannot bypass it; views are security_invoker",
+        "Local development needs no accounts: embedded Postgres, console email, mock AI"
+      ],
+      "footer": "render.yaml · docker-compose.yml · 7/12"
+    },
+    {
+      "title": "Security highlights",
+      "lead": "Twenty known attack classes, each handled in code or ruled out by design.",
+      "bullets": [
+        "Argon2id; pinned HS256 JWT with 15 minute life; rotating refresh tokens",
+        "Single-use email, 2FA and WebSocket tokens; timing-safe comparison",
+        "Strict schemas, prototype keys stripped, no XML, no GraphQL, no SAML",
+        "Homograph and invisible characters rejected in names and emails",
+        "Sandboxed Electron with a strict content security policy"
+      ],
+      "footer": "docs/security-controls.md · 8/12"
+    },
+    {
+      "title": "Reliability and spending caps",
+      "lead": "A public upload button is a bill unless it is capped.",
+      "bullets": [
+        "Daily AI budget and call limit reserved atomically before the provider is called",
+        "Per-user daily limits and rate limits per IP and per user",
+        "Idempotency keys and a 150 m / 30 minute duplicate check",
+        "Timeouts, backoff, offline queue, cursor pagination, indexes",
+        "Health and readiness checks, redacted structured logs, tested backup restore"
+      ],
+      "footer": "docs/operations.md · 9/12"
+    },
+    {
+      "title": "Public download portal",
+      "lead": "What the service does, who is verified, and where to get it.",
+      "bullets": [
+        "Android APK and Windows installer from GitHub Releases with SHA-256 checksums",
+        "Live figures from the database, or a plain launch message when there are none",
+        "Directory of verified organisations",
+        "Full privacy policy and rules in Bulgarian and English"
+      ],
+      "footer": "No invented numbers, no testimonials · 10/12"
+    },
+    {
+      "title": "Roadmap",
+      "lead": "What stands between this build and a public launch, then what follows.",
+      "bullets": [
+        "Before launch: legal review, data controller details, accounts, signing key",
+        "Pilot with a few organisations in one oblast",
+        "Push notifications when the app is closed",
+        "Account deletion and data export in the app",
+        "Object storage for photos; optional donations to verified NGOs"
+      ],
+      "footer": "11/12"
+    },
+    {
+      "title": "Join the pilot",
+      "lead": "We are looking for rescue organisations, municipal shelters and emergency vets.",
+      "bullets": [
+        "Register your organisation in the desktop app",
+        "Tell us which oblast and which hours you cover",
+        "Try a full case with test data before going live"
+      ],
+      "footer": "SOS Animal · Bulgaria · 12/12"
+    }
+  ]
+}

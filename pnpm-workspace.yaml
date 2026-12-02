@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+# Expo/Metro and electron-builder both need a flat node_modules.
+nodeLinker: hoisted
+onlyBuiltDependencies:
+  - argon2
+  - electron
+  - esbuild

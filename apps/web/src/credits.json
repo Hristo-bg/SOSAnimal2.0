@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hero",
+    "title": "Person sitting on street with brown dog",
+    "author": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Person_sitting_on_street_with_brown_dog.jpg"
+  },
+  {
+    "id": "dog",
+    "title": "Dog, Sitting, Nafplio",
+    "author": "Trajan 117 CE",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Dog,_Sitting,_Nafplio.jpg"
+  },
+  {
+    "id": "cat",
+    "title": "Stray cat on wall",
+    "author": "Neal Ziring",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Stray_cat_on_wall.jpg"
+  },
+  {
+    "id": "stork",
+    "title": "Ciconia ciconia aldomirovtsi marsh",
+    "author": "Biser Todorov",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_aldomirovtsi_marsh.JPG"
+  },
+  {
+    "id": "hedgehog",
+    "title": "Erinaceus roumanicus 2020 G2",
+    "author": "George Chernilevsky",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Erinaceus_roumanicus_2020_G2.jpg"
+  },
+  {
+    "id": "vet",
+    "title": "Close-up of a veterinarian examining a maltese dog with a stethoscope. (51687314898)",
+    "author": "Nenad Stojkovic",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_a_veterinarian_examining_a_maltese_dog_with_a_stethoscope._(51687314898).jpg"
+  }
+]

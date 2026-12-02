@@ -1,0 +1,313 @@
+/* SOS Animal Bulgaria, rescue forest. Values mirror src/tokens.ts (a test enforces it). 4-point spacing. */
+@theme {
+  --color-brand: #1b6b42;
+  --color-brand-hover: #145333;
+  --color-bright: #228b54;
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-tint: var(--brand-tint);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-stone: var(--stone);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-wounded: var(--wounded);
+  --color-distressed: var(--distressed);
+  --color-dead: var(--dead);
+  --color-resolved: var(--resolved);
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  --paper: #f3f7f4;
+  --surface: #ffffff;
+  --stone: #e6efe8;
+  --ink: #122118;
+  --muted: #4b6355;
+  --line: rgba(18, 33, 24, 0.10);
+  --brand-ink: #1b6b42;
+  --brand-tint: #dcf0e4;
+  --wounded: #c0382a;
+  --wounded-tint: #fdece9;
+  --distressed: #b45309;
+  --distressed-tint: #fef3c7;
+  --dead: #475467;
+  --dead-tint: #f1f5f9;
+  --resolved: #15693f;
+  --resolved-tint: #dcfce7;
+  color-scheme: light;
+  accent-color: #1b6b42;
+}
+
+:root[data-theme='dark'] {
+  --paper: #0e1712;
+  --surface: #15221b;
+  --stone: #1c2e24;
+  --ink: #f1f6f3;
+  --muted: #9cb3a5;
+  --line: rgba(220, 242, 228, 0.10);
+  --brand-ink: #7fd1a3;
+  --brand-tint: #1b3a29;
+  --wounded: #f4a093;
+  --wounded-tint: #3a1f1b;
+  --distressed: #f0be5a;
+  --distressed-tint: #33270f;
+  --dead: #b8c4d4;
+  --dead-tint: #232b33;
+  --resolved: #86e0ae;
+  --resolved-tint: #12361f;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  color: var(--brand-ink);
+}
+
+@layer components {
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn svg {
+    flex: none;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--stone);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .btn-primary {
+    background: #1b6b42;
+    border-color: #1b6b42;
+    color: #ffffff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #145333;
+    border-color: #145333;
+  }
+  .btn-primary:disabled {
+    background: var(--stone);
+    border-color: var(--line);
+    color: var(--muted);
+    opacity: 1;
+  }
+  .btn-lg {
+    min-height: 48px;
+    padding: 12px 24px;
+  }
+  .btn-sm {
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: 14px;
+  }
+
+  /* Segmented control and tabs: selection is a quiet stone fill, never a second accent. */
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .seg > button {
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .seg > button:hover {
+    color: var(--ink);
+  }
+  .seg > button[aria-pressed='true'],
+  .seg > button[aria-selected='true'] {
+    background: var(--brand-tint);
+    color: var(--brand-ink);
+    font-weight: 500;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    min-height: 24px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag-wounded {
+    color: var(--wounded);
+    background: var(--wounded-tint);
+  }
+  .tag-distressed {
+    color: var(--distressed);
+    background: var(--distressed-tint);
+  }
+  .tag-dead {
+    color: var(--dead);
+    background: var(--dead-tint);
+  }
+  .tag-resolved {
+    color: var(--resolved);
+    background: var(--resolved-tint);
+  }
+  /* Amber marks what still needs someone; green would read as already handled. */
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--distressed);
+    flex: none;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 4px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .field:hover {
+    border-color: var(--muted);
+  }
+  .label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-variant-ligatures: none;
+  }
+  .link {
+    color: var(--brand-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  .banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--distressed);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .banner-error {
+    border-left-color: var(--wounded);
+  }
+  .banner svg {
+    flex: none;
+    margin-top: 4px;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+  }
+  .table th {
+    padding: 8px 12px;
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  .table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  /* Static on purpose: shaped like the content it stands for, no shimmer. */
+  .skeleton {
+    background: var(--stone);
+    border-radius: 8px;
+    min-height: 16px;
+  }
+
+  /* Enter motion only for views the user just opened. */
+  .enter {
+    transition:
+      opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #228b54;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

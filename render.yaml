@@ -1,0 +1,96 @@
+# Render Blueprint. Database is Neon (create it there and paste DATABASE_URL). See docs/operations.md.
+envVarGroups:
+  - name: sos-scanner-auth
+    envVars:
+      - key: SCANNER_SHARED_SECRET
+        generateValue: true
+
+services:
+  - type: web
+    name: sos-animal-api
+    runtime: node
+    region: frankfurt # EU, for GDPR
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile --filter "@sos/api..."
+    startCommand: pnpm --filter @sos/api start
+    # /ready checks the database; /health only says the process is alive. Migrations run at boot.
+    healthCheckPath: /ready
+    envVars:
+      - fromGroup: sos-scanner-auth
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '24'
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      # Verify after first deploy: docs/operations.md, "Proxy hops".
+      - key: TRUST_PROXY_HOPS
+        value: '1'
+      - key: DATABASE_URL
+        sync: false
+      - key: SCANNER_URL
+        sync: false
+      - key: WEB_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: SUPER_ADMIN_EMAIL
+        sync: false
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+      - key: AI_COST_PER_SCAN_USD
+        value: '0.03'
+
+  - type: web
+    name: sos-animal-scanner
+    runtime: python
+    region: frankfurt
+    plan: free
+    rootDir: services/ai-scanner
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - fromGroup: sos-scanner-auth
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: AI_PROVIDER
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: SCANNER_DAILY_CALL_CAP
+        value: '500'
+      - key: SCANNER_DAILY_TOKEN_CAP
+        value: '2000000'
+
+  # The public site. Email verification links point here, so it must be live before registration works.
+  - type: web
+    name: sos-animal-web
+    runtime: static
+    buildCommand: pnpm install --frozen-lockfile --filter "@sos/web..." && pnpm --filter @sos/web build
+    staticPublishPath: apps/web/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+      - key: VITE_GITHUB_REPO
+        sync: false
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
